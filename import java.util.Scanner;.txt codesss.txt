@@ -1,0 +1,76 @@
+import java.util.Scanner;
+
+class Bookshop {
+    // 1. Relevant member variables
+    private int courseCode;
+    private double bookPrice;
+    private String courseName;
+    private double discountRate;
+    private double discountAmount;
+    private double amountPayable;
+
+    // b) Constructor to initialize the object
+    public Bookshop(int courseCode, double bookPrice) {
+        this.courseCode = courseCode;
+        this.bookPrice = bookPrice;
+    }
+
+    // a) Member method using if-else to determine course details & discounts
+    public void processData() {
+        if (courseCode == 101) {
+            courseName = "Computer Science";
+            discountRate = 0.15;
+        } else if (courseCode == 202) {
+            courseName = "Information Technology";
+            discountRate = 0.12;
+        } else if (courseCode == 303) {
+            courseName = "Business Management";
+            discountRate = 0.08;
+        } else if (courseCode == 404) {
+            courseName = "Engineering";
+            discountRate = 0.10;
+        } else if (courseCode == 505) {
+            courseName = "Education";
+            discountRate = 0.05;
+        } else {
+            courseName = "Unknown Course";
+            discountRate = 0.0;
+        }
+
+        // Calculate discount and final payable amounts
+        this.discountAmount = this.bookPrice * this.discountRate;
+        this.amountPayable = this.bookPrice - this.discountAmount;
+    }
+
+    // a) Member method to display the processed results
+    public void displayInvoice() {
+        System.out.println("\n----------- INVOICE -----------");
+        System.out.println("Course Name:     " + courseName);
+        System.out.println("Original Price:  " + bookPrice + " KES");
+        System.out.println("Discount Amount: " + discountAmount + " KES (" + (discountRate * 100) + "%)");
+        System.out.println("Amount Payable:  " + amountPayable + " KES");
+        System.out.println("-------------------------------");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        // 2. Accept input from the user
+        Scanner scanner = new Scanner(System.util.in);
+
+        System.out.print("Enter Course Code (e.g., 101, 202): ");
+        int code = scanner.nextInt();
+
+        System.out.print("Enter Book Price: ");
+        double price = scanner.nextDouble();
+
+        // c) Reference variable implementation
+        Bookshop shop = new Bookshop(code, price);
+
+        // 3 & 4. Process and display using the object reference
+        shop.processData();
+        shop.displayInvoice();
+
+        scanner.close();
+    }
+}
